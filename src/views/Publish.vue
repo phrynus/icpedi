@@ -46,7 +46,7 @@ async function publishOne(c: CandidateArticle): Promise<boolean> {
   // 发布人（共享，两模式都需要）
   if (!c._author) {
     const pub = pubStore.randPublisher();
-    c._author = pub.author;
+    c._author = pub.author || '小编';
     c._contact = pub.contact;
     c._phone = pub.phone;
   }
@@ -238,7 +238,7 @@ function statusText(s: string) {
           <el-input v-model="pubStore.origin" size="small" style="width: 70px" />
         </div>
         <!-- 自定义字段名 -->
-        <div>
+        <div v-if="pubStore.mode === 'Article'">
           <div style="margin-bottom: 2px; color: #909399">联系人-电话字段</div>
           <div style="display: flex; gap: 3px; align-items: center">
             <el-input v-model="pubStore.contactField" size="small" placeholder="lxr" style="width: 55px" />
@@ -247,7 +247,7 @@ function statusText(s: string) {
           </div>
         </div>
         <!-- 发布人 -->
-        <div>
+        <div v-if="pubStore.mode === 'Article'">
           <div style="margin-bottom: 2px; color: #909399">发布人列表</div>
           <div style="display: flex; gap: 4px; align-items: flex-start">
             <el-input v-model="pubStore.publisherRaw" size="small" type="textarea" :rows="2" placeholder="畅娜-17790006551-公司名" style="width: 310px" />

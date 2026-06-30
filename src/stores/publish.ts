@@ -8,10 +8,10 @@ export interface PublisherEntry {
   company: string;
 }
 
-/** 默认时间范围：最近7天 */
+/** 默认时间范围：最近14天 */
 function defaultTimeRange(): [string, string] {
   const now = new Date();
-  const s7 = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
+  const s7 = new Date(now.getTime() - 14 * 24 * 3600 * 1000);
   const fmt = (d: Date) =>
     d.getFullYear() +
     '-' +
