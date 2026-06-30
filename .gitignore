@@ -81,7 +81,11 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-electron
 .output
+
+# electron-builder output
+release
 
 # Gatsby files
 .cache/
