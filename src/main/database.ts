@@ -144,11 +144,12 @@ export interface SearchResult {
  * @param keyword 搜索关键词
  * @param limit   每页条数（默认 50）
  * @param offset  偏移量（默认 0）
+ * @param shuffle 是否随机打乱结果（打乱时忽略分页，返回全部结果）
  */
-export async function searchArticles(keyword: string, limit = 50, offset = 0): Promise<SearchResult> {
+export async function searchArticles(keyword: string, limit = 50, offset = 0, shuffle = false): Promise<SearchResult> {
   const p = getPool();
   const like = `%${keyword}%`;
-  console.log('[database] Searching for:', keyword, 'limit:', limit, 'offset:', offset);
+  console.log('[database] Searching for:', keyword, 'limit:', limit, 'offset:', offset, 'shuffle:', shuffle);
 
   // 查询总数
   const [countRows] = await p.execute<mysql.RowDataPacket[]>(
@@ -161,6 +162,25 @@ export async function searchArticles(keyword: string, limit = 50, offset = 0): P
   );
   const total = Number(countRows[0]?.total) ?? 0;
   console.log('[database] Total matches:', total);
+
+  if (shuffle) {
+    // 随机打乱：ORDER BY RAND()，返回 limit 条
+    const [rows] = await p.query<mysql.RowDataPacket[]>(
+      `SELECT *,
+              ( CASE WHEN typename LIKE ? THEN 100 ELSE 0 END +
+                CASE WHEN title    LIKE ? THEN 50  ELSE 0 END +
+                CASE WHEN content  LIKE ? THEN 10  ELSE 0 END ) AS score
+       FROM articles
+       WHERE typename LIKE ?
+          OR title    LIKE ?
+          OR content  LIKE ?
+       ORDER BY RAND()
+       LIMIT ?`,
+      [like, like, like, like, like, like, limit],
+    );
+    console.log('[database] Shuffled rows returned:', rows.length);
+    return { total, list: rows as Article[] };
+  }
 
   // 查询列表（带权重排序） — 用 query() 避免预编译协议对 CASE WHEN 中 ? 占位符的兼容问题
   const [rows] = await p.query<mysql.RowDataPacket[]>(

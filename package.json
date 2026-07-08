@@ -2,12 +2,11 @@
   "name": "icpedi",
   "version": "1.0.0",
   "description": "ICPEDI资料",
-  "main": "dist-electron/main.js",
+  "main": "./out/main/index.js",
   "scripts": {
-    "compile:electron": "tsc -p tsconfig.electron.json",
-    "predev": "npx kill-port 5173",
-    "dev": "npm run compile:electron && concurrently -k -n vue,electron -c blue,green \"vite\" \"wait-on tcp:5173 && electron .\"",
-    "build": "npm run compile:electron && vite build && electron-builder",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build && electron-builder",
+    "preview": "electron-vite preview",
     "build:win": "set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && npm run build"
   },
   "build": {
@@ -17,8 +16,7 @@
       "output": "release"
     },
     "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
+      "out/**/*",
       "package.json"
     ],
     "extraResources": [
@@ -46,7 +44,8 @@
     },
     "asarUnpack": [
       "node_modules/mysql2/**"
-    ]
+    ],
+    "afterPack": "./scripts/after-pack.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -58,23 +57,22 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@electron/fuses": "^2.1.3",
     "@tailwindcss/postcss": "^4.3.2",
     "@tailwindcss/vite": "^4.3.2",
     "@types/node": "^20.11.0",
     "@vitejs/plugin-vue": "^5.0.0",
     "autoprefixer": "^10.5.2",
-    "bytenode": "^1.6.0",
-    "concurrently": "^8.2.0",
     "electron": "^42.5.0",
     "electron-builder": "^24.9.0",
-    "kill-port": "^2.0.1",
+    "electron-vite": "^5.0.0",
     "rollup-plugin-obfuscator": "^1.1.0",
     "sass": "^1.101.0",
     "sharp": "^0.35.2",
     "tailwindcss": "^4.3.2",
+    "terser": "^5.48.0",
     "typescript": "^5.3.0",
     "vite": "^5.4.0",
-    "vue-tsc": "^2.0.0",
-    "wait-on": "^7.2.0"
+    "vue-tsc": "^2.0.0"
   }
 }

@@ -15,14 +15,14 @@ export function getEnvPath(): string {
   if (app.isPackaged) {
     return resolve(app.getPath('userData'), '.env');
   }
-  return resolve(__dirname, '../.env');
+  return resolve(app.getAppPath(), '.env');
 }
 
 /** 确保 .env 文件存在（首次启动从 .env.example 复制） */
 export function ensureEnv(): void {
   const envPath = getEnvPath();
   if (!existsSync(envPath)) {
-    const examplePath = app.isPackaged ? resolve(process.resourcesPath, '.env.example') : resolve(__dirname, '../.env.example');
+    const examplePath = app.isPackaged ? resolve(process.resourcesPath, '.env.example') : resolve(app.getAppPath(), '.env.example');
     if (existsSync(examplePath)) {
       copyFileSync(examplePath, envPath);
       console.log('[env-store] .env initialized from:', examplePath);

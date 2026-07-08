@@ -86,7 +86,7 @@ interface PublishResult {
 interface Window {
   electronAPI: {
     openChildWindow: (url: string) => Promise<ChildWindowResult>;
-    searchArticles: (keyword: string, limit?: number, offset?: number) => Promise<SearchArticlesResult>;
+    searchArticles: (keyword: string, limit?: number, offset?: number, shuffle?: boolean) => Promise<SearchArticlesResult>;
     testDbConnection: () => Promise<DbConnectionResult>;
     getDbConfig: () => Promise<DbConfigResult>;
     saveDbConfig: (config: DbConfigData) => Promise<{ success: boolean; error?: string }>;

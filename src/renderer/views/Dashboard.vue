@@ -14,6 +14,7 @@ const total = ref(0);
 const currentPage = ref(1);
 const pageSize = 20;
 const errorMsg = ref('');
+const shuffle = ref(false);
 
 /** 搜索文章 */
 async function handleSearch() {
@@ -22,7 +23,7 @@ async function handleSearch() {
   currentPage.value = 1;
   errorMsg.value = '';
 
-  const result = await window.electronAPI.searchArticles(keyword.value.trim(), pageSize, 0);
+  const result = await window.electronAPI.searchArticles(keyword.value.trim(), pageSize, 0, shuffle.value);
 
   if (result.success === false) {
     articles.value = [];
@@ -43,7 +44,7 @@ async function handlePageChange(page: number) {
   currentPage.value = page;
   loading.value = true;
 
-  const result = await window.electronAPI.searchArticles(keyword.value.trim(), pageSize, (page - 1) * pageSize);
+  const result = await window.electronAPI.searchArticles(keyword.value.trim(), pageSize, (page - 1) * pageSize, shuffle.value);
 
   if (result.success === false) {
     articles.value = [];
@@ -90,12 +91,14 @@ function textLength(html: string): number {
     <el-alert v-if="errorMsg" :title="errorMsg" type="error" :closable="false" style="margin-bottom: 12px; flex-shrink: 0" />
 
     <!-- 搜索栏 -->
-    <div style="display: flex; gap: 12px; margin-bottom: 12px; flex-shrink: 0">
+    <div style="display: flex; gap: 12px; margin-bottom: 12px; flex-shrink: 0; align-items: center">
       <el-input v-model="keyword" placeholder="输入关键词搜索..." clearable style="flex: 1" @keyup.enter="handleSearch">
         <template #prefix>
           <el-icon><Search /></el-icon>
         </template>
       </el-input>
+
+      <el-checkbox v-model="shuffle" label="随机打乱" />
 
       <el-button type="primary" :loading="loading" @click="handleSearch"> 搜索 </el-button>
       <!-- 
@@ -134,7 +137,7 @@ function textLength(html: string): number {
         已备选 <strong>{{ searchStore.candidateCount }}</strong> 篇
       </span>
       <span v-else />
-      <el-pagination v-if="total > pageSize" v-model:current-page="currentPage" :page-size="pageSize" :total="total" layout="prev, pager, next" small @current-change="handlePageChange" />
+      <el-pagination v-if="!shuffle && total > pageSize" v-model:current-page="currentPage" :page-size="pageSize" :total="total" layout="prev, pager, next" small @current-change="handlePageChange" />
     </div>
   </div>
 </template>

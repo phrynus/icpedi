@@ -29,19 +29,20 @@ function createMainWindow(): void {
     minWidth: 800,
     minHeight: 600,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: false,
     },
   });
 
   Menu.setApplicationMenu(null);
 
   if (isDev) {
-    mainWindow.loadURL('http://localhost:5173');
+    mainWindow.loadURL(process.env.ELECTRON_RENDERER_URL!);
     mainWindow.webContents.openDevTools();
   } else {
-    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
   }
 }
 
@@ -95,9 +96,9 @@ ipcMain.handle('open-child-window', async (_event, url: string) => {
  *
  * 根据关键词搜索文章，返回按权重排序的结果
  */
-ipcMain.handle('search-articles', async (_event, keyword: string, limit?: number, offset?: number) => {
+ipcMain.handle('search-articles', async (_event, keyword: string, limit?: number, offset?: number, shuffle?: boolean) => {
   try {
-    return await searchArticles(keyword, limit, offset);
+    return await searchArticles(keyword, limit, offset, shuffle);
   } catch (err: unknown) {
     console.error('[main] search-articles error:', err);
     return { success: false, error: String(err), total: 0, list: [] };

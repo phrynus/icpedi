@@ -33,6 +33,11 @@ function remove(id: number) {
   searchStore.removeCandidate(id);
 }
 
+/** 移除全部 */
+function removeAll() {
+  searchStore.clearCandidates();
+}
+
 /** 发布单条（图片在此替换，空字段自动补随机值） */
 async function publishOne(c: CandidateArticle): Promise<boolean> {
   const base = (pubStore.publishUrl || cookieStore.inputUrl).replace(/\/login\.php\/?$/, '');
@@ -273,10 +278,11 @@ function statusText(s: string) {
           </div>
         </div>
         <!-- 发布按钮 -->
-        <div style="margin-left: auto; display: flex; align-items: flex-end; padding-bottom: 2px">
+        <div style="margin-left: auto; display: flex; align-items: flex-end; padding-bottom: 2px; gap: 8px">
           <el-button size="small" type="primary" :disabled="searchStore.candidates.length === 0 || !cookieStore.isLoggedIn || !pubStore.typeid" :loading="publishing" @click="publishAll">
             发布全部 ({{ searchStore.candidates.length }})
           </el-button>
+          <el-button size="small" type="danger" :disabled="searchStore.candidates.length === 0" @click="removeAll"> 移除全部 </el-button>
         </div>
       </div>
     </div>
