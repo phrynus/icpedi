@@ -1,78 +1,53 @@
 {
-  "name": "icpedi",
+  "name": "icpedi-tool",
   "version": "1.0.0",
-  "description": "ICPEDI资料",
+  "description": "ICPEDI资料 - 文章检索与发布工具",
   "main": "./out/main/index.js",
+  "author": "example.com",
+  "homepage": "https://electron-vite.org",
   "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "start": "electron-vite preview",
     "dev": "electron-vite dev",
-    "build": "electron-vite build && electron-builder",
-    "preview": "electron-vite preview",
-    "build:win": "set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ && npm run build"
-  },
-  "build": {
-    "appId": "com.icpedi.app",
-    "productName": "ICPEDI资料",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "out/**/*",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": ".env.example",
-        "to": ".env.example"
-      }
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "ICPEDI资料"
-    },
-    "asarUnpack": [
-      "node_modules/mysql2/**"
-    ],
-    "afterPack": "./scripts/after-pack.mjs"
+    "build": "npm run typecheck && electron-vite build",
+    "postinstall": "electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux"
   },
   "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@electron/fuses": "^2.1.3",
     "@element-plus/icons-vue": "^2.3.2",
     "dotenv": "^17.4.2",
     "element-plus": "^2.14.2",
-    "mysql2": "^3.22.5",
-    "pinia": "^2.3.1",
-    "vue": "^3.4.0",
-    "vue-router": "^4.6.4"
+    "mysql2": "^3.22.6",
+    "pinia": "^3.0.4",
+    "vite-plugin-bundle-obfuscator": "^1.13.0",
+    "vue-router": "^5.1.0"
   },
   "devDependencies": {
-    "@electron/fuses": "^2.1.3",
-    "@tailwindcss/postcss": "^4.3.2",
-    "@tailwindcss/vite": "^4.3.2",
-    "@types/node": "^20.11.0",
-    "@vitejs/plugin-vue": "^5.0.0",
-    "autoprefixer": "^10.5.2",
-    "electron": "^42.5.0",
-    "electron-builder": "^24.9.0",
+    "@electron-toolkit/eslint-config-prettier": "3.0.0",
+    "@electron-toolkit/eslint-config-ts": "^3.1.0",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@types/node": "^26.1.1",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
     "electron-vite": "^5.0.0",
-    "rollup-plugin-obfuscator": "^1.1.0",
-    "sass": "^1.101.0",
-    "sharp": "^0.35.2",
-    "tailwindcss": "^4.3.2",
-    "terser": "^5.48.0",
-    "typescript": "^5.3.0",
-    "vite": "^5.4.0",
-    "vue-tsc": "^2.0.0"
+    "eslint": "^10.6.0",
+    "eslint-plugin-vue": "^10.9.2",
+    "prettier": "^3.9.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3",
+    "vue": "^3.5.39",
+    "vue-eslint-parser": "^10.4.1",
+    "vue-tsc": "^3.3.7"
   }
 }

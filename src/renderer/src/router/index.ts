@@ -1,5 +1,5 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
-import Layout from '../views/Layout.vue';
+import { createRouter, createWebHashHistory } from 'vue-router'
+import Layout from '../views/Layout.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -10,10 +10,10 @@ const router = createRouter({
       redirect: '/search',
       children: [
         { path: 'search', name: 'search', component: () => import('../views/Dashboard.vue') },
-        { path: 'publish', name: 'publish', component: () => import('../views/Publish.vue') },
-      ],
-    },
-  ],
-});
+        { path: 'publish', name: 'publish', component: () => import('../views/Publish.vue') }
+      ]
+    }
+  ]
+})
 
-export default router;
+export default router
